@@ -2507,8 +2507,8 @@ pub fn rustdesk_interval(i: Interval) -> ThrottledInterval {
 }
 
 pub fn load_custom_client() {
-    // RemoteFix: built-in name and defaults, applied where custom clients get theirs.
-    *config::APP_NAME.write().unwrap() = "RemoteFix".to_owned();
+    // RemoteStarPoint: built-in name and defaults, applied where custom clients get theirs.
+    *config::APP_NAME.write().unwrap() = "RemoteStarPoint".to_owned();
     // Favor latency over sharpness on bad links. The user can still change it.
     config::DEFAULT_DISPLAY_SETTINGS
         .write()
@@ -2518,13 +2518,27 @@ pub fn load_custom_client() {
     let mut settings = config::DEFAULT_SETTINGS.write().unwrap();
     settings.insert(
         keys::OPTION_CUSTOM_RENDEZVOUS_SERVER.to_owned(),
-        "remoto.puppystorebr.com".to_owned(),
+        "remoto.placarstarpoint.com".to_owned(),
     );
     settings.insert(
         keys::OPTION_KEY.to_owned(),
         "VtHHEQSjOLPicXrrCs8+l9hbKdtnVQuEXS2jDThXuA0=".to_owned(),
     );
     drop(settings);
+    // Auto-update installs stock RustDesk, which would drop the server above on every club PC.
+    config::OVERWRITE_SETTINGS
+        .write()
+        .unwrap()
+        .insert(keys::OPTION_ALLOW_AUTO_UPDATE.to_owned(), "N".to_owned());
+    // StarPoint screens are dark: its amber accent fails contrast on white.
+    config::OVERWRITE_LOCAL_SETTINGS
+        .write()
+        .unwrap()
+        .insert(keys::OPTION_THEME.to_owned(), "dark".to_owned());
+    config::BUILTIN_SETTINGS
+        .write()
+        .unwrap()
+        .insert(keys::OPTION_HIDE_POWERED_BY_ME.to_owned(), "Y".to_owned());
     #[cfg(debug_assertions)]
     if let Ok(data) = std::fs::read_to_string("./custom.txt") {
         read_custom_client(data.trim());

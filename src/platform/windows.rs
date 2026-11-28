@@ -1811,7 +1811,7 @@ copy /Y \"{tmp_path}\\Uninstall {app_name}.lnk\" \"{path}\\\"
         sleep = if debug { "timeout 300" } else { "" },
         dels = if debug { "" } else { &dels },
         copy_exe = copy_exe_cmd(&src_exe, &exe, &path)?,
-        // RemoteFix: the build ships rustdesk.exe, but shortcuts and the service use {app_name}.exe.
+        // RemoteStarPoint: the build ships rustdesk.exe, but shortcuts and the service use {app_name}.exe.
         rename_exe = rename_exe_cmd(&src_exe, &path)?,
         import_config = get_import_config(&exe),
     );
