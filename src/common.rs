@@ -2514,6 +2514,17 @@ pub fn load_custom_client() {
         .write()
         .unwrap()
         .insert(keys::OPTION_IMAGE_QUALITY.to_owned(), "low".to_owned());
+    // Our own hbbs/hbbr; relay falls back to this host on 21117.
+    let mut settings = config::DEFAULT_SETTINGS.write().unwrap();
+    settings.insert(
+        keys::OPTION_CUSTOM_RENDEZVOUS_SERVER.to_owned(),
+        "remoto.puppystorebr.com".to_owned(),
+    );
+    settings.insert(
+        keys::OPTION_KEY.to_owned(),
+        "VtHHEQSjOLPicXrrCs8+l9hbKdtnVQuEXS2jDThXuA0=".to_owned(),
+    );
+    drop(settings);
     #[cfg(debug_assertions)]
     if let Ok(data) = std::fs::read_to_string("./custom.txt") {
         read_custom_client(data.trim());
