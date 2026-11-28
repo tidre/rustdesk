@@ -89,6 +89,26 @@ class _DesktopHomePageState extends State<DesktopHomePage>
         alignment: Alignment.center,
         child: loadLogo(),
       ),
+      // RemoteStarPoint: the eyebrow label of the StarPoint Central, kept clear of the logo.
+      Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+            width: 8,
+            height: 8,
+            decoration: const BoxDecoration(
+                color: MyTheme.accent, shape: BoxShape.circle),
+          ).marginOnly(right: 8),
+          const Text(
+            'ACESSO REMOTO',
+            style: TextStyle(
+                color: MyTheme.darkGray,
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+                letterSpacing: 1.44),
+          ),
+        ],
+      ).marginOnly(top: 14),
       buildTip(context),
       if (!isOutgoingOnly) buildIDBoard(context),
       if (!isOutgoingOnly) buildPasswordBoard(context),
@@ -612,8 +632,8 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                 begin: Alignment.centerLeft,
                 end: Alignment.centerRight,
                 colors: [
-                  Color.fromARGB(255, 226, 66, 188),
-                  Color.fromARGB(255, 244, 114, 124),
+                  Color(0xFF1F242D),
+                  Color(0xFF2C323C),
                 ],
               )),
               padding: EdgeInsets.all(20),
@@ -653,8 +673,8 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                                       padding: 8,
                                       isOutline: true,
                                       text: translate(btnText),
-                                      textColor: Colors.white,
-                                      borderColor: Colors.white,
+                                      textColor: MyTheme.accent,
+                                      borderColor: MyTheme.accent,
                                       textSize: 20,
                                       radius: 10,
                                       onTap: onPressed,
@@ -1086,7 +1106,7 @@ void setPasswordDialog({VoidCallback? notEmptyCallback}) async {
             close();
           },
           buttonStyle: ButtonStyle(
-              backgroundColor: MaterialStatePropertyAll(Colors.red)),
+              backgroundColor: MaterialStatePropertyAll(MyTheme.orange)),
         );
         final okButton = dialogButton(
           "OK",

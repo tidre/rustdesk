@@ -566,7 +566,7 @@ class _ConnectionPageState extends State<ConnectionPage>
                   width: 28.0,
                   decoration: BoxDecoration(
                     border: Border.all(color: Theme.of(context).dividerColor),
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: BorderRadius.circular(14),
                   ),
                   child: Center(
                     child: StatefulBuilder(

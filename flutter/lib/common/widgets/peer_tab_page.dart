@@ -427,7 +427,7 @@ class _PeerTabPageState extends State<PeerTabPage>
 
           deleteConfirmDialog(onSubmit, translate('Delete'));
         },
-        child: Icon(Icons.delete, color: Colors.red));
+        child: Icon(Icons.delete, color: MyTheme.orange));
   }
 
   Widget addSelectionToFav() {

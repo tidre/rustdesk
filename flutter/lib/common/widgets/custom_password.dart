@@ -119,11 +119,11 @@ class PasswordStrengthIndicator extends StatelessWidget {
 
   Color _getColor(double strength) {
     if (strength < weakMedium) {
-      return Colors.yellow;
+      return MyTheme.orange;
     } else if (strength < mediumStrong) {
-      return Colors.blue;
+      return MyTheme.accent;
     } else {
-      return Colors.green;
+      return Color(0xFF34D399);
     }
   }
 }

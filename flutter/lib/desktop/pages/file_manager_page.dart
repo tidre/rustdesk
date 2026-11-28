@@ -336,7 +336,7 @@ class _FileManagerPageState extends State<FileManagerPage>
                                 },
                                 child: SvgPicture.asset(
                                   "assets/refresh.svg",
-                                  colorFilter: svgColor(Colors.white),
+                                  colorFilter: svgColor(MyTheme.onAccent),
                                 ),
                                 color: MyTheme.accent,
                                 hoverColor: MyTheme.accent80,
@@ -346,7 +346,7 @@ class _FileManagerPageState extends State<FileManagerPage>
                               tooltip: translate("Delete"),
                               child: SvgPicture.asset(
                                 "assets/close.svg",
-                                colorFilter: svgColor(Colors.white),
+                                colorFilter: svgColor(MyTheme.onAccent),
                               ),
                               onPressed: () {
                                 jobController.jobTable.removeAt(index);
@@ -565,7 +565,7 @@ class _FileManagerViewState extends State<FileManagerView> {
                           height: 50,
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.all(Radius.circular(8)),
-                            color: MyTheme.accent,
+                            color: MyTheme.orange,
                           ),
                           padding: EdgeInsets.all(8.0),
                           child: FutureBuilder<String>(
@@ -964,7 +964,7 @@ class _FileManagerViewState extends State<FileManagerView> {
                                           Brightness.light
                                       ? MyTheme.grayBg
                                       : MyTheme.darkGray
-                                  : Colors.white,
+                                  : MyTheme.onAccent,
                             ),
                           )
                         : isWeb
@@ -979,7 +979,7 @@ class _FileManagerViewState extends State<FileManagerView> {
                                                   Brightness.light
                                               ? MyTheme.grayBg
                                               : MyTheme.darkGray
-                                          : Colors.white),
+                                          : MyTheme.onAccent),
                                   alignment: Alignment.bottomRight,
                                 ),
                               ),
@@ -991,7 +991,7 @@ class _FileManagerViewState extends State<FileManagerView> {
                                         Brightness.light
                                     ? MyTheme.grayBg
                                     : MyTheme.darkGray
-                                : Colors.white),
+                                : MyTheme.onAccent),
                           )
                         : Text(
                             translate(isWeb ? 'Download' : 'Receive'),
@@ -1001,7 +1001,7 @@ class _FileManagerViewState extends State<FileManagerView> {
                                           Brightness.light
                                       ? MyTheme.grayBg
                                       : MyTheme.darkGray
-                                  : Colors.white,
+                                  : MyTheme.onAccent,
                             ),
                           ),
                   )),
@@ -1195,7 +1195,7 @@ class _FileManagerViewState extends State<FileManagerView> {
             child: Obx(() => Container(
                 decoration: BoxDecoration(
                   color: selectedItems.items.contains(entry)
-                      ? MyTheme.button
+                      ? MyTheme.accent50
                       : Theme.of(context).cardColor,
                   borderRadius: BorderRadius.all(
                     Radius.circular(5.0),

@@ -143,11 +143,16 @@ class ChatPage extends StatelessWidget implements PageShape {
                               : CrossAxisAlignment.start,
                           children: <Widget>[
                             Text(message.text,
-                                style: TextStyle(color: Colors.white)),
+                                style: TextStyle(
+                                    color: isOwnMessage
+                                        ? MyTheme.onAccent
+                                        : Colors.white)),
                             Text(
                               "${message.createdAt.hour}:${message.createdAt.minute.toString().padLeft(2, '0')}",
                               style: TextStyle(
-                                color: Colors.white,
+                                color: isOwnMessage
+                                    ? MyTheme.onAccent
+                                    : Colors.white,
                                 fontSize: 8,
                               ),
                             ).marginOnly(top: 3),
@@ -159,7 +164,7 @@ class ChatPage extends StatelessWidget implements PageShape {
                         final isOwnMessage = message.user.id.isBlank!;
                         return defaultMessageDecoration(
                           color:
-                              isOwnMessage ? MyTheme.accent : Colors.blueGrey,
+                              isOwnMessage ? MyTheme.accent : Color(0xFF2C323C),
                           borderTopLeft: 8,
                           borderTopRight: 8,
                           borderBottomRight: isOwnMessage ? 2 : 8,

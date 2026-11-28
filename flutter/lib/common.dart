@@ -173,7 +173,7 @@ class ColorThemeExtension extends ThemeExtension<ColorThemeExtension> {
     highlight: Color(0xFFE5E5E5),
     drag_indicator: Colors.grey[800],
     shadow: Colors.black,
-    errorBannerBg: Color(0xFFFDEEEB),
+    errorBannerBg: Color(0xFFFCECE1),
     me: Colors.green,
     toastBg: Colors.black.withOpacity(0.6),
     toastText: Colors.white,
@@ -181,14 +181,14 @@ class ColorThemeExtension extends ThemeExtension<ColorThemeExtension> {
   );
 
   static final dark = ColorThemeExtension(
-    border: Color(0xFF555555),
+    border: Color(0xFF2C323C),
     border2: Color(0xFFE5E5E5),
     border3: Colors.white24,
-    highlight: Color(0xFF3F3F3F),
+    highlight: Color(0xFF2C323C),
     drag_indicator: Colors.grey,
     shadow: Colors.grey,
-    errorBannerBg: Color(0xFF470F2D),
-    me: Colors.greenAccent,
+    errorBannerBg: Color(0xFF3A2012),
+    me: Color(0xFF34D399),
     toastBg: Colors.white.withOpacity(0.6),
     toastText: Colors.black,
     divider: Colors.white38,
@@ -248,18 +248,22 @@ class ColorThemeExtension extends ThemeExtension<ColorThemeExtension> {
 class MyTheme {
   MyTheme._();
 
-  static const Color grayBg = Color(0xFFEFEFF2);
-  static const Color accent = Color(0xFF0071FF);
-  static const Color accent50 = Color(0x770071FF);
-  static const Color accent80 = Color(0xAA0071FF);
-  static const Color canvasColor = Color(0xFF212121);
-  static const Color border = Color(0xFFCCCCCC);
-  static const Color idColor = Color(0xFF00B6F0);
-  static const Color darkGray = Color.fromARGB(255, 148, 148, 148);
-  static const Color cmIdColor = Color(0xFF21790B);
+  // RemoteStarPoint: StarPoint palette (Placar-Clube design/tokens). No blue, no red.
+  static const Color grayBg = Color(0xFFF6F6F4);
+  static const Color accent = Color(0xFFFFB000);
+  static const Color accent50 = Color(0x77FFB000);
+  static const Color accent80 = Color(0xAAFFB000);
+  static const Color canvasColor = Color(0xFF0E1116);
+  static const Color border = Color(0x4DC9CED6);
+  static const Color idColor = Color(0xFFFFB000);
+  static const Color darkGray = Color(0xFF9AA1AD);
+  static const Color cmIdColor = Color(0xFF34D399);
   static const Color dark = Colors.black87;
-  static const Color button = Color(0xFF2C8CFF);
-  static const Color hoverBorder = Color(0xFF999999);
+  static const Color button = Color(0xFFFFB000);
+  static const Color hoverBorder = Color(0xFFFFB000);
+  // Amber only carries dark text; orange keeps white text readable and stands in for red.
+  static const Color onAccent = Color(0xFF0E1116);
+  static const Color orange = Color(0xFFE85D04);
 
   // ListTile
   static const ListTileThemeData listTileTheme = ListTileThemeData(
@@ -283,6 +287,7 @@ class MyTheme {
   // Checkbox
   static const CheckboxThemeData checkboxTheme = CheckboxThemeData(
     splashRadius: 0,
+    checkColor: MaterialStatePropertyAll<Color>(onAccent),
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.all(
         Radius.circular(5),
@@ -372,6 +377,7 @@ class MyTheme {
   static ThemeData lightTheme = ThemeData(
     // https://stackoverflow.com/questions/77537315/after-upgrading-to-flutter-3-16-the-app-bar-background-color-button-size-and
     useMaterial3: false,
+    fontFamily: 'Outfit',
     brightness: Brightness.light,
     hoverColor: Color.fromARGB(255, 224, 224, 224),
     scaffoldBackgroundColor: Colors.white,
@@ -406,7 +412,7 @@ class MyTheme {
         bodySmall: TextStyle(fontSize: 12, color: Colors.black87, height: 1.25),
         bodyMedium:
             TextStyle(fontSize: 14, color: Colors.black87, height: 1.25),
-        labelLarge: TextStyle(fontSize: 16.0, color: MyTheme.accent80)),
+        labelLarge: TextStyle(fontSize: 16.0, color: MyTheme.orange)),
     cardColor: grayBg,
     hintColor: Color(0xFFAAAAAA),
     visualDensity: VisualDensity.adaptivePlatformDensity,
@@ -429,7 +435,7 @@ class MyTheme {
         : mobileTextButtonTheme,
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
-        backgroundColor: MyTheme.accent,
+        backgroundColor: MyTheme.orange,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(8.0),
         ),
@@ -452,7 +458,7 @@ class MyTheme {
         style:
             MenuStyle(backgroundColor: MaterialStatePropertyAll(Colors.white))),
     colorScheme: ColorScheme.light(
-        primary: Colors.blue, secondary: accent, background: grayBg),
+        primary: orange, secondary: orange, background: grayBg),
     popupMenuTheme: PopupMenuThemeData(
         color: Colors.white,
         shape: RoundedRectangleBorder(
@@ -470,31 +476,32 @@ class MyTheme {
   );
   static ThemeData darkTheme = ThemeData(
     useMaterial3: false,
+    fontFamily: 'Outfit',
     brightness: Brightness.dark,
-    hoverColor: Color.fromARGB(255, 45, 46, 53),
-    scaffoldBackgroundColor: Color(0xFF18191E),
-    dialogBackgroundColor: Color(0xFF18191E),
+    hoverColor: Color(0xFF1F242D),
+    scaffoldBackgroundColor: Color(0xFF0E1116),
+    dialogBackgroundColor: Color(0xFF161A21),
     appBarTheme: AppBarTheme(
       shadowColor: Colors.transparent,
     ),
     dialogTheme: DialogTheme(
       elevation: 15,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(18.0),
+        borderRadius: BorderRadius.circular(16.0),
         side: BorderSide(
           width: 1,
-          color: Color(0xFF24252B),
+          color: Color(0xFF2C323C),
         ),
       ),
     ),
     scrollbarTheme: scrollbarThemeDark,
     inputDecorationTheme: (isDesktop || isWebDesktop)
         ? InputDecorationTheme(
-            fillColor: Color(0xFF24252B),
+            fillColor: Color(0xFF1F242D),
             filled: true,
             isDense: true,
             border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadius.circular(12),
             ),
           )
         : null,
@@ -509,7 +516,7 @@ class MyTheme {
         color: accent80,
       ),
     ),
-    cardColor: Color(0xFF24252B),
+    cardColor: Color(0xFF1F242D),
     visualDensity: VisualDensity.adaptivePlatformDensity,
     tabBarTheme: const TabBarTheme(
       labelColor: Colors.white70,
@@ -533,22 +540,22 @@ class MyTheme {
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
         backgroundColor: MyTheme.accent,
-        foregroundColor: Colors.white,
+        foregroundColor: MyTheme.onAccent,
         disabledForegroundColor: Colors.white70,
         disabledBackgroundColor: Colors.white10,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8.0),
+          borderRadius: BorderRadius.circular(999.0),
         ),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
-        backgroundColor: Color(0xFF24252B),
-        side: BorderSide(color: Colors.white12, width: 0.5),
+        backgroundColor: Color(0xFF161A21),
+        side: BorderSide(color: MyTheme.border, width: 1),
         disabledForegroundColor: Colors.white70,
-        foregroundColor: Colors.white70,
+        foregroundColor: Colors.white,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8.0),
+          borderRadius: BorderRadius.circular(999.0),
         ),
       ),
     ),
@@ -558,17 +565,18 @@ class MyTheme {
     listTileTheme: listTileTheme,
     menuBarTheme: MenuBarThemeData(
         style: MenuStyle(
-            backgroundColor: MaterialStatePropertyAll(Color(0xFF121212)))),
+            backgroundColor: MaterialStatePropertyAll(Color(0xFF161A21)))),
     colorScheme: ColorScheme.dark(
-      primary: Colors.blue,
+      primary: accent,
       secondary: accent,
-      background: Color(0xFF24252B),
+      background: Color(0xFF161A21),
     ),
     popupMenuTheme: PopupMenuThemeData(
+        color: Color(0xFF1F242D),
         shape: RoundedRectangleBorder(
-      side: BorderSide(color: Colors.white24),
-      borderRadius: BorderRadius.all(Radius.circular(8.0)),
-    )),
+          side: BorderSide(color: MyTheme.border),
+          borderRadius: BorderRadius.all(Radius.circular(12.0)),
+        )),
   ).copyWith(
     extensions: <ThemeExtension<dynamic>>[
       ColorThemeExtension.dark,
@@ -1150,7 +1158,7 @@ Widget createDialogContent(String text) {
     spans.add(TextSpan(
       text: match.group(0) ?? '',
       style: const TextStyle(
-        color: Colors.blue,
+        color: MyTheme.accent,
         decoration: TextDecoration.underline,
       ),
       recognizer: TapGestureRecognizer()
@@ -1313,15 +1321,15 @@ void msgBox(SessionID sessionId, String type, String title, String text,
 
 Color? _msgboxColor(String type) {
   if (type == "input-password" || type == "custom-os-password") {
-    return Color(0xFFAD448E);
+    return MyTheme.accent;
   }
   if (type.contains("success")) {
-    return Color(0xFF32bea6);
+    return Color(0xFF34D399);
   }
   if (type.contains("error") || type == "re-input-password") {
-    return Color(0xFFE04F5F);
+    return MyTheme.orange;
   }
-  return Color(0xFF2C8CFF);
+  return MyTheme.accent;
 }
 
 Widget msgboxIcon(String type) {
@@ -1404,13 +1412,9 @@ void msgBoxCommon(OverlayDialogManager dialogManager, String title,
       ));
 }
 
+// RemoteStarPoint: one StarPoint neutral for every peer tile; hashed hues would include blue and red.
 Color str2color(String str, [alpha = 0xFF]) {
-  var hash = 160 << 16 + 114 << 8 + 91;
-  for (var i = 0; i < str.length; i += 1) {
-    hash = str.codeUnitAt(i) + ((hash << 5) - hash);
-  }
-  hash = hash % 16777216;
-  return Color((hash & 0xFF7FFF) | (alpha << 24));
+  return Color(0x4A515C | (alpha << 24));
 }
 
 Color str2color2(String str, {List<int> existing = const []}) {
@@ -3254,7 +3258,7 @@ Widget unreadMessageCountBuilder(RxInt? count,
         width: size ?? 16,
         height: size ?? 16,
         decoration: BoxDecoration(
-          color: Colors.red,
+          color: MyTheme.orange,
           shape: BoxShape.circle,
         ),
         child: Center(
@@ -3902,7 +3906,7 @@ Widget _buildPresetPasswordWarning() {
             child: Text(
           translate("Security Alert"),
           style: TextStyle(
-            color: Colors.red,
+            color: MyTheme.orange,
             fontSize:
                 18, // https://github.com/rustdesk/rustdesk-server-pro/issues/261
             fontWeight: FontWeight.bold,
@@ -3910,7 +3914,7 @@ Widget _buildPresetPasswordWarning() {
         )).paddingOnly(bottom: 8),
         Text(
           translate("preset_password_warning"),
-          style: TextStyle(color: Colors.red),
+          style: TextStyle(color: MyTheme.orange),
         )
       ],
     ).paddingAll(8),
@@ -4080,7 +4084,7 @@ Widget netWorkErrorWidget() {
               child: Text(translate("Retry")))
           .marginSymmetric(vertical: 16),
       SelectableText(gFFI.userModel.networkError.value,
-          style: TextStyle(fontSize: 11, color: Colors.red)),
+          style: TextStyle(fontSize: 11, color: MyTheme.orange)),
     ],
   ));
 }

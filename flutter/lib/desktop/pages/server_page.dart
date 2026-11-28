@@ -462,8 +462,8 @@ class _CmHeaderState extends State<_CmHeader>
           begin: Alignment.topRight,
           end: Alignment.bottomLeft,
           colors: [
-            Color(0xff00bfe1),
-            Color(0xff0071ff),
+            Color(0xff2c323c),
+            Color(0xff1f242d),
           ],
         ),
       ),
@@ -598,14 +598,14 @@ class _CmHeaderState extends State<_CmHeader>
       height: 70,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: str2color(client.name),
+        color: MyTheme.accent,
         borderRadius: BorderRadius.circular(15.0),
       ),
       child: Text(
         client.name.isNotEmpty ? client.name[0] : '?',
         style: TextStyle(
           fontWeight: FontWeight.bold,
-          color: Colors.white,
+          color: MyTheme.onAccent,
           fontSize: 55,
         ),
       ),
@@ -649,7 +649,7 @@ class _PrivilegeBoardState extends State<_PrivilegeBoard> {
               Expanded(
                 child: Icon(
                   iconData,
-                  color: Colors.white,
+                  color: enabled ? MyTheme.onAccent : Colors.white,
                 ),
               ),
             ],
@@ -951,16 +951,16 @@ class _CmControlPanel extends StatelessWidget {
                 },
                     icon: Icon(
                       Icons.call_rounded,
-                      color: Colors.white,
+                      color: MyTheme.onAccent,
                       size: 14,
                     ),
                     text: "Audio input",
-                    textColor: Colors.white),
+                    textColor: MyTheme.onAccent),
               ),
               Expanded(
                 child: buildButton(
                   context,
-                  color: Colors.red,
+                  color: MyTheme.orange,
                   onClick: () => closeVoiceCall(),
                   icon: Icon(
                     Icons.call_end_rounded,
@@ -984,16 +984,16 @@ class _CmControlPanel extends StatelessWidget {
                     onClick: () => handleVoiceCall(true),
                     icon: Icon(
                       Icons.call_rounded,
-                      color: Colors.white,
+                      color: MyTheme.onAccent,
                       size: 14,
                     ),
                     text: "Accept",
-                    textColor: Colors.white),
+                    textColor: MyTheme.onAccent),
               ),
               Expanded(
                 child: buildButton(
                   context,
-                  color: Colors.red,
+                  color: MyTheme.orange,
                   onClick: () => handleVoiceCall(false),
                   icon: Icon(
                     Icons.phone_disabled_rounded,
@@ -1027,18 +1027,18 @@ class _CmControlPanel extends StatelessWidget {
             },
             icon: Icon(
               Icons.security_rounded,
-              color: Colors.white,
+              color: MyTheme.onAccent,
               size: 14,
             ),
             text: 'Elevate',
-            textColor: Colors.white,
+            textColor: MyTheme.onAccent,
           ),
         ),
         Row(
           children: [
             Expanded(
               child: buildButton(context,
-                  color: Colors.redAccent,
+                  color: MyTheme.orange,
                   onClick: handleDisconnect,
                   text: 'Disconnect',
                   icon: Icon(
@@ -1063,7 +1063,7 @@ class _CmControlPanel extends StatelessWidget {
                 color: MyTheme.accent,
                 onClick: handleClose,
                 text: 'Close',
-                textColor: Colors.white)),
+                textColor: MyTheme.onAccent)),
       ],
     ).marginOnly(bottom: buttonBottomMargin);
   }
@@ -1112,7 +1112,7 @@ class _CmControlPanel extends StatelessWidget {
                         windowManager.minimize();
                       },
                       text: 'Accept',
-                      textColor: Colors.white,
+                      textColor: MyTheme.onAccent,
                     ),
                   ],
                 ),

@@ -895,14 +895,14 @@ abstract class BasePeerCard extends StatelessWidget {
         children: [
           Text(
             translate('Delete'),
-            style: style?.copyWith(color: Colors.red),
+            style: style?.copyWith(color: MyTheme.orange),
           ),
           Expanded(
               child: Align(
             alignment: Alignment.centerRight,
             child: Transform.scale(
               scale: 0.8,
-              child: Icon(Icons.delete_forever, color: Colors.red),
+              child: Icon(Icons.delete_forever, color: MyTheme.orange),
             ),
           ).marginOnly(right: 4)),
         ],
@@ -959,7 +959,7 @@ abstract class BasePeerCard extends StatelessWidget {
         } else {
           if (tab.index == PeerTabIndex.ab.index) {
             BotToast.showText(
-                contentColor: Colors.red, text: translate("Failed"));
+                contentColor: MyTheme.orange, text: translate("Failed"));
           }
         }
       },

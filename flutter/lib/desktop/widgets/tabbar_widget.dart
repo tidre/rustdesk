@@ -892,7 +892,7 @@ Future<bool> closeConfirmDialog() async {
     return CustomAlertDialog(
       title: Row(children: [
         const Icon(Icons.warning_amber_sharp,
-            color: Colors.redAccent, size: 28),
+            color: MyTheme.orange, size: 28),
         const SizedBox(width: 10),
         Text(translate("Warning")),
       ]),
@@ -1292,7 +1292,7 @@ class _ActionIconState extends State<ActionIcon> {
       waitDuration: const Duration(seconds: 1),
       child: InkWell(
         hoverColor: widget.isClose
-            ? const Color.fromARGB(255, 196, 43, 28)
+            ? MyTheme.orange
             : MyTheme.tabbar(context).hoverColor,
         onHover: (value) => hover.value = value,
         onTap: widget.onTap,
@@ -1419,8 +1419,9 @@ class _TabDropDownButtonState extends State<_TabDropDownButton> {
                                   onExit: (event) =>
                                       setState(() => btnHover.value = false),
                                   child: Icon(Icons.close,
-                                      color:
-                                          btnHover.value ? Colors.red : null)));
+                                      color: btnHover.value
+                                          ? MyTheme.orange
+                                          : null)));
                         } else {
                           return Offstage();
                         }
@@ -1466,8 +1467,8 @@ class TabbarTheme extends ThemeExtension<TabbarTheme> {
       required this.selectedTabBackgroundColor});
 
   static const light = TabbarTheme(
-      selectedTabIconColor: MyTheme.accent,
-      unSelectedTabIconColor: Color.fromARGB(255, 162, 203, 241),
+      selectedTabIconColor: MyTheme.orange,
+      unSelectedTabIconColor: Color(0xFFC9CED6),
       selectedTextColor: Colors.black,
       unSelectedTextColor: Color.fromARGB(255, 112, 112, 112),
       selectedIconColor: Color.fromARGB(255, 26, 26, 26),
@@ -1479,12 +1480,12 @@ class TabbarTheme extends ThemeExtension<TabbarTheme> {
 
   static const dark = TabbarTheme(
       selectedTabIconColor: MyTheme.accent,
-      unSelectedTabIconColor: Color.fromARGB(255, 30, 65, 98),
+      unSelectedTabIconColor: Color(0xFF4A515C),
       selectedTextColor: Colors.white,
-      unSelectedTextColor: Color.fromARGB(255, 192, 192, 192),
-      selectedIconColor: Color.fromARGB(255, 192, 192, 192),
+      unSelectedTextColor: Color(0xFF9AA1AD),
+      selectedIconColor: Color(0xFF9AA1AD),
       unSelectedIconColor: Color.fromARGB(255, 255, 255, 255),
-      dividerColor: Color.fromARGB(255, 64, 64, 64),
+      dividerColor: Color(0xFF2C323C),
       hoverColor: Colors.black26,
       closeHoverColor: Colors.black,
       selectedTabBackgroundColor: Colors.black26);

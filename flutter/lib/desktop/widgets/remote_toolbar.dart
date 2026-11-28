@@ -325,13 +325,14 @@ class ToolbarState {
 }
 
 class _ToolbarTheme {
-  static const Color blueColor = MyTheme.button;
-  static const Color hoverBlueColor = MyTheme.accent;
+  // RemoteStarPoint: toolbar icons are white, and white needs StarPoint orange, not amber.
+  static const Color blueColor = MyTheme.orange;
+  static const Color hoverBlueColor = Color(0xFFC24E03);
   static Color inactiveColor = Colors.grey[800]!;
   static Color hoverInactiveColor = Colors.grey[850]!;
 
-  static const Color redColor = Colors.redAccent;
-  static const Color hoverRedColor = Colors.red;
+  static const Color redColor = Color(0xFF4A515C);
+  static const Color hoverRedColor = MyTheme.orange;
   // kMinInteractiveDimension
   static const double height = 20.0;
   static const double dividerHeight = 12.0;

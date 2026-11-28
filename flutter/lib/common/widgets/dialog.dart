@@ -1417,7 +1417,7 @@ void showRestartRemoteDevice(PeerInfo pi, String id, SessionID sessionId,
   final res = await dialogManager
       .show<bool>((setState, close, context) => CustomAlertDialog(
             title: Row(children: [
-              Icon(Icons.warning_rounded, color: Colors.redAccent, size: 28),
+              Icon(Icons.warning_rounded, color: MyTheme.orange, size: 28),
               Flexible(
                   child: Text(translate("Restart remote device"))
                       .paddingOnly(left: 10)),
@@ -1917,7 +1917,7 @@ int? _validateTrackpadSpeed(String text) {
     BotToast.showText(
       text:
           '${translate('Invalid format')}: $kMinTrackpadSpeed-$kMaxTrackpadSpeed',
-      contentColor: Colors.red,
+      contentColor: MyTheme.orange,
     );
     return null;
   }
@@ -1942,7 +1942,7 @@ void _showTrackpadSpeedSaveError(Object error, StackTrace stackTrace) {
   debugPrintStack(stackTrace: stackTrace);
   BotToast.showText(
     text: translate('Failed'),
-    contentColor: Colors.red,
+    contentColor: MyTheme.orange,
   );
 }
 
@@ -2031,7 +2031,7 @@ void deleteConfirmDialog(Function onSubmit, String title) async {
           children: [
             Icon(
               Icons.delete_rounded,
-              color: Colors.red,
+              color: MyTheme.orange,
             ),
             Expanded(
               child: Text(title, overflow: TextOverflow.ellipsis).paddingOnly(
@@ -2273,7 +2273,7 @@ void changeBot({Function()? callback}) async {
               .marginOnly(bottom: 12),
           Row(children: [Expanded(child: codeField)]),
           if (errorText != '')
-            Text(errorText, style: TextStyle(color: Colors.red))
+            Text(errorText, style: TextStyle(color: MyTheme.orange))
                 .marginOnly(top: 12),
         ],
       ),
@@ -2491,7 +2491,7 @@ void addPeersToAbDialog(
       showToast(translate('Successful'));
       return true;
     } else {
-      BotToast.showText(text: errMsg, contentColor: Colors.red);
+      BotToast.showText(text: errMsg, contentColor: MyTheme.orange);
       return false;
     }
   }
@@ -2522,7 +2522,7 @@ void addPeersToAbDialog(
       if (controller.text != gFFI.abModel.translatedName(currentName.value)) {
         BotToast.showText(
             text: 'illegal address book name: ${controller.text}',
-            contentColor: Colors.red);
+            contentColor: MyTheme.orange);
         return;
       }
       isInProgress.value = true;
@@ -2664,7 +2664,7 @@ void setSharedAbPasswordDialog(String abName, Peer peer) {
             icon: Icon(Icons.delete_outline_rounded),
             onPressed: () => change(''),
             buttonStyle: ButtonStyle(
-                backgroundColor: MaterialStatePropertyAll(Colors.red)),
+                backgroundColor: MaterialStatePropertyAll(MyTheme.orange)),
           ),
         Obx(() => dialogButton(
               "OK",
