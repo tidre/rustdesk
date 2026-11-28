@@ -177,6 +177,16 @@ flutter:
     - family: More
       fonts:
         - asset: assets/more.ttf
+    # RemoteStarPoint: StarPoint interface font (OFL, see assets/Outfit-OFL.txt).
+    - family: Outfit
+      fonts:
+        - asset: assets/Outfit-Regular.ttf
+        - asset: assets/Outfit-Medium.ttf
+          weight: 500
+        - asset: assets/Outfit-SemiBold.ttf
+          weight: 600
+        - asset: assets/Outfit-Bold.ttf
+          weight: 700
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware.
