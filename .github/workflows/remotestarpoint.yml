@@ -17,3 +17,5 @@ jobs:
     with:
       upload-artifact: true
       upload-tag: ${{ github.ref_name }}
+      # All platforms take 8.6 runner hours; GitHub paused this fork over Actions usage.
+      windows-only: true
