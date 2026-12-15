@@ -29,6 +29,7 @@ native-windows-gui = {version = "1.0", default-features = false, features = ["an
 [package.metadata.winres]
 LegalCopyright = "Copyright © 2026 StarPoint. Baseado no RustDesk, Copyright © 2026 Purslane Tech Pte. Ltd., licença AGPL-3.0."
 ProductName = "RemoteStarPoint"
+CompanyName = "StarPoint"
 OriginalFilename = "rustdesk.exe"
 FileDescription = "Instalador do RemoteStarPoint"
 #ProductVersion = ""

@@ -44,6 +44,7 @@ use winapi::{
             GetProcAddress, LoadLibraryA, LoadLibraryExA, LOAD_LIBRARY_SEARCH_SYSTEM32,
         },
         minwinbase::STILL_ACTIVE,
+        powerbase::GetPwrCapabilities,
         processthreadsapi::{
             GetCurrentProcess, GetCurrentProcessId, GetExitCodeProcess, OpenProcess,
             OpenProcessToken, ProcessIdToSessionId, PROCESS_INFORMATION, STARTUPINFOW,
@@ -60,7 +61,7 @@ use winapi::{
             DOMAIN_ALIAS_RID_ADMINS, ES_AWAYMODE_REQUIRED, ES_CONTINUOUS, ES_DISPLAY_REQUIRED,
             ES_SYSTEM_REQUIRED, HANDLE, PROCESS_ALL_ACCESS, PROCESS_QUERY_LIMITED_INFORMATION,
             PSID, SECURITY_BUILTIN_DOMAIN_RID, SECURITY_NT_AUTHORITY, SID_IDENTIFIER_AUTHORITY,
-            TOKEN_ELEVATION, TOKEN_GROUPS, TOKEN_QUERY, TOKEN_TYPE,
+            SYSTEM_POWER_CAPABILITIES, TOKEN_ELEVATION, TOKEN_GROUPS, TOKEN_QUERY, TOKEN_TYPE,
         },
         winreg::HKEY_CURRENT_USER,
         winspool::{
@@ -3080,6 +3081,21 @@ fn str_to_device_name(name: &str) -> [u16; 32] {
     let mut result = [0; 32];
     result.copy_from_slice(&device_name[..32]);
     result
+}
+
+/// True on a laptop with the lid closed and no monitor connected. Windows keeps the display at the
+/// panel's full size, but Direct3D 9 programs are told they are covered there and stop drawing.
+/// Laptops only: on a desktop, a sleeping DisplayPort monitor also looks unplugged.
+pub fn is_laptop_without_monitor(display_name: &str) -> bool {
+    let device_name = str_to_device_name(display_name);
+    unsafe {
+        let mut power: SYSTEM_POWER_CAPABILITIES = mem::zeroed();
+        let mut monitor: DISPLAY_DEVICEW = mem::zeroed();
+        monitor.cb = mem::size_of::<DISPLAY_DEVICEW>() as _;
+        GetPwrCapabilities(&mut power) != 0
+            && power.LidPresent != 0
+            && EnumDisplayDevicesW(device_name.as_ptr(), 0, &mut monitor, 0) == FALSE
+    }
 }
 
 pub fn resolutions(name: &str) -> Vec<Resolution> {

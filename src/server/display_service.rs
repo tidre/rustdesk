@@ -938,6 +938,9 @@ fn no_displays(displays: &Vec<Display>) -> bool {
         true
     } else if display_len == 1 {
         let display = &displays[0];
+        if crate::platform::is_laptop_without_monitor(&display.name()) {
+            return true;
+        }
         if display.width() > DUMMY_DISPLAY_SIDE_MAX_SIZE
             || display.height() > DUMMY_DISPLAY_SIDE_MAX_SIZE
         {
