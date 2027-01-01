@@ -826,5 +826,10 @@ pub static ref T: std::collections::HashMap<&'static str, &'static str> =
         ("install-directory-not-empty-tip", "Le dossier sélectionné n’est pas vide. L’installation peut supprimer des données existantes. Envisagez de choisir un autre dossier."),
         ("Request approval", "Demander l'approbation"),
         ("Forever", "Pour toujours"),
+        ("Enable remote power on", ""),
+        ("Turn on computer", ""),
+        ("wake-on-lan-tip", ""),
+        ("wake-on-lan-sent-tip", ""),
+        ("wake-on-lan-no-neighbor-tip", ""),
     ].iter().cloned().collect();
 }

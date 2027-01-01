@@ -826,5 +826,10 @@ pub static ref T: std::collections::HashMap<&'static str, &'static str> =
         ("install-directory-not-empty-tip", "Folderul selectat nu este gol. Instalarea poate șterge datele existente. Ia în considerare alegerea altui folder."),
         ("Request approval", "Solicită aprobarea"),
         ("Forever", "Pentru totdeauna"),
+        ("Enable remote power on", ""),
+        ("Turn on computer", ""),
+        ("wake-on-lan-tip", ""),
+        ("wake-on-lan-sent-tip", ""),
+        ("wake-on-lan-no-neighbor-tip", ""),
     ].iter().cloned().collect();
 }

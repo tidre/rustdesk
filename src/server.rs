@@ -725,6 +725,11 @@ pub async fn start_server(is_server: bool, no_server: bool) {
         allow_err!(crate::trusted_devices::initialize());
         #[cfg(target_os = "windows")]
         crate::platform::try_kill_broker();
+        // A Windows or driver update can undo what the option set up.
+        #[cfg(target_os = "windows")]
+        if Config::get_bool_option(base::config::keys::OPTION_ALLOW_WAKE_ON_LAN) {
+            crate::wake_on_lan::prepare(true);
+        }
         #[cfg(feature = "hwcodec")]
         scrap::hwcodec::start_check_process();
         crate::RendezvousMediator::start_all().await;

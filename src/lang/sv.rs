@@ -826,5 +826,10 @@ pub static ref T: std::collections::HashMap<&'static str, &'static str> =
         ("install-directory-not-empty-tip", "Den valda mappen är inte tom. Installationen kan radera befintliga data. Överväg att välja en annan mapp."),
         ("Request approval", "Begär godkännande"),
         ("Forever", "För alltid"),
+        ("Enable remote power on", ""),
+        ("Turn on computer", ""),
+        ("wake-on-lan-tip", ""),
+        ("wake-on-lan-sent-tip", ""),
+        ("wake-on-lan-no-neighbor-tip", ""),
     ].iter().cloned().collect();
 }

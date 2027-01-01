@@ -826,5 +826,10 @@ pub static ref T: std::collections::HashMap<&'static str, &'static str> =
         ("install-directory-not-empty-tip", "A pasta selecionada não está vazia. A instalação pode eliminar dados existentes. Considere escolher outra pasta."),
         ("Request approval", "Solicitar aprovação"),
         ("Forever", "Para sempre"),
+        ("Enable remote power on", ""),
+        ("Turn on computer", ""),
+        ("wake-on-lan-tip", ""),
+        ("wake-on-lan-sent-tip", ""),
+        ("wake-on-lan-no-neighbor-tip", ""),
     ].iter().cloned().collect();
 }

@@ -598,6 +598,11 @@ abstract class BasePeerCard extends StatelessWidget {
     // menuItems.add(await _openNewConnInOptAction(peer.id));
     if (!isWeb) {
       menuItems.add(await _forceAlwaysRelayAction(peer.id));
+      final mac =
+          await bind.mainGetPeerOption(id: peer.id, key: kOptionWakeMac);
+      if (mac.isNotEmpty) {
+        menuItems.add(_turnOnAction(peer.id));
+      }
     }
     return menuItems;
   }
@@ -782,6 +787,33 @@ abstract class BasePeerCard extends StatelessWidget {
       ),
       proc: () {
         bind.mainWol(id: id);
+      },
+      padding: menuPadding,
+      dismissOnClicked: true,
+    );
+  }
+
+  @protected
+  MenuEntryBase<String> _turnOnAction(String id) {
+    const title = 'Turn on computer';
+    return MenuEntryButton<String>(
+      childBuilder: (TextStyle? style) => Text(
+        translate(title),
+        style: style,
+      ),
+      proc: () async {
+        final dialogManager = gFFI.dialogManager;
+        final tag = dialogManager.showLoading(translate('Waiting'));
+        final error = await bind.mainTurnOnPeer(id: id);
+        // Canceled while waiting.
+        if (!dialogManager.existing(tag)) return;
+        msgBox(
+            gFFI.sessionId,
+            error.isEmpty ? 'custom-nocancel-success' : 'custom-error',
+            title,
+            error.isEmpty ? 'wake-on-lan-sent-tip' : error,
+            '',
+            dialogManager);
       },
       padding: menuPadding,
       dismissOnClicked: true,

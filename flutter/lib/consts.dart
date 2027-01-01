@@ -124,6 +124,9 @@ const String kTerminalClipboardWriteAllowed = "Y";
 const String kTerminalClipboardWriteDenied = "N";
 const String kOptionEnableTunnel = "enable-tunnel";
 const String kOptionEnableRemoteRestart = "enable-remote-restart";
+const String kOptionAllowWakeOnLan = "allow-wake-on-lan";
+// Kept per peer, see `src/wake_on_lan.rs`.
+const String kOptionWakeMac = "wake-mac";
 const String kOptionEnableBlockInput = "enable-block-input";
 const String kOptionEnablePrivacyMode = "enable-privacy-mode";
 const String kOptionEnablePermChangeInAcceptWindow =

@@ -1272,6 +1272,11 @@ class _SafetyState extends State<_Safety> with AutomaticKeepAliveClientMixin {
             _OptionCheckBox(
                 context, 'Enable remote restart', kOptionEnableRemoteRestart,
                 enabled: enabled, fakeValue: fakeValue),
+            if (isWindows && bind.mainIsInstalled())
+              _OptionCheckBox(
+                  context, 'Enable remote power on', kOptionAllowWakeOnLan,
+                  enabled: enabled,
+                  trailing: const InfoTooltipIcon(tipKey: 'wake-on-lan-tip')),
             _OptionCheckBox(
                 context, 'Enable recording session', kOptionEnableRecordSession,
                 enabled: enabled, fakeValue: fakeValue),

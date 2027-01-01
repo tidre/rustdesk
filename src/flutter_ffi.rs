@@ -2252,6 +2252,14 @@ pub fn main_wol(id: String) {
     crate::lan::send_wol(id)
 }
 
+/// Empty once the signal is on its way, or why it is not. Blocks while it asks other computers.
+pub fn main_turn_on_peer(id: String) -> String {
+    crate::wake_on_lan::wake(&id)
+        .err()
+        .map(|err| err.to_string())
+        .unwrap_or_default()
+}
+
 pub fn main_create_shortcut(_id: String) {
     #[cfg(windows)]
     create_shortcut(_id);

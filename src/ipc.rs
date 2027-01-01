@@ -801,6 +801,8 @@ pub struct CheckIfRestart {
     disable_udp: String,
     allow_insecure_tls_fallback: String,
     api_server: String,
+    #[cfg(windows)]
+    allow_wake_on_lan: bool,
 }
 
 impl CheckIfRestart {
@@ -816,6 +818,8 @@ impl CheckIfRestart {
                 keys::OPTION_ALLOW_INSECURE_TLS_FALLBACK,
             ),
             api_server: Config::get_option("api-server"),
+            #[cfg(windows)]
+            allow_wake_on_lan: Config::get_bool_option(keys::OPTION_ALLOW_WAKE_ON_LAN),
         }
     }
 }
@@ -846,6 +850,13 @@ impl Drop for CheckIfRestart {
                 Some(Config::get_option("voice-call-input")),
                 true,
             )
+        }
+        #[cfg(windows)]
+        {
+            let allowed = Config::get_bool_option(keys::OPTION_ALLOW_WAKE_ON_LAN);
+            if self.allow_wake_on_lan != allowed {
+                crate::wake_on_lan::prepare(allowed);
+            }
         }
     }
 }

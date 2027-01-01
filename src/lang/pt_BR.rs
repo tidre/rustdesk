@@ -826,5 +826,10 @@ pub static ref T: std::collections::HashMap<&'static str, &'static str> =
         ("install-directory-not-empty-tip", "A pasta selecionada não está vazia. A instalação pode excluir dados existentes. Considere escolher outra pasta."),
         ("Request approval", "Solicitar aprovação"),
         ("Forever", "Para sempre"),
+        ("Enable remote power on", "Permitir ligar o PC à distância"),
+        ("Turn on computer", "Ligar computador"),
+        ("wake-on-lan-tip", "Precisa de cabo de rede, do Wake on LAN ativado na BIOS e de outro computador com o RustDesk ligado na mesma rede. Depois de marcar, reinicie este computador e conecte-se uma vez a ele e ao outro, salvando a senha. A Inicialização Rápida do Windows será desligada."),
+        ("wake-on-lan-sent-tip", "Sinal enviado. O computador deve aparecer online em um ou dois minutos."),
+        ("wake-on-lan-no-neighbor-tip", "Nenhum computador da rede dele conseguiu enviar o sinal. É preciso ter outro ligado lá com o RustDesk, ao qual você já tenha se conectado com a senha salva."),
     ].iter().cloned().collect();
 }

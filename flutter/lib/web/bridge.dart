@@ -1460,6 +1460,10 @@ class RustdeskImpl {
     throw UnimplementedError("mainWol");
   }
 
+  Future<String> mainTurnOnPeer({required String id, dynamic hint}) {
+    throw UnimplementedError("mainTurnOnPeer");
+  }
+
   Future<void> mainCreateShortcut({required String id, dynamic hint}) {
     throw UnimplementedError("mainCreateShortcut");
   }

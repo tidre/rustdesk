@@ -292,5 +292,8 @@ pub static ref T: std::collections::HashMap<&'static str, &'static str> =
         ("api_server_empty_tip", "With API Server empty, your custom server defaults to HTTP. Contact your administrator to enable HTTPS."),
         ("android-logs-folder-tip", "Choose Android → media to store log files."),
         ("install-directory-not-empty-tip", "The selected folder is not empty. Installation may delete existing data. Consider choosing a different folder."),
+        ("wake-on-lan-tip", "It takes a network cable, Wake on LAN enabled in the BIOS, and another computer with RustDesk turned on in the same network. After enabling it, restart this computer, then connect once to it and to the other one, saving the password. Windows fast startup gets turned off."),
+        ("wake-on-lan-sent-tip", "Signal sent. The computer should show up online in a minute or two."),
+        ("wake-on-lan-no-neighbor-tip", "No computer in its network could send the signal. There has to be one with RustDesk turned on there, to which you have already connected with a saved password."),
     ].iter().cloned().collect();
 }

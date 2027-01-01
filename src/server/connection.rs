@@ -1800,6 +1800,12 @@ impl Connection {
         if self.is_port_forward() {
             return true;
         }
+        if let Some(mac) = crate::wake_on_lan::requested(&self.lr) {
+            let answer = crate::wake_on_lan::answer(mac).await;
+            self.send(answer).await;
+            sleep(1.).await;
+            return false;
+        }
         let Some(login_request::Union::PortForward(pf)) = self.lr.union.as_ref() else {
             return true;
         };
@@ -1992,6 +1998,7 @@ impl Connection {
                 "supported_privacy_mode_impl".into(),
                 json!(privacy_mode::get_supported_privacy_mode_impl()),
             );
+            platform_additions.extend(crate::wake_on_lan::platform_additions().await);
         }
         #[cfg(target_os = "macos")]
         {
@@ -3011,8 +3018,11 @@ impl Connection {
                 return false;
             }
 
+            // This opens a window, and waking a neighbor has nothing to show in it.
             #[cfg(not(any(target_os = "android", target_os = "ios")))]
-            if !should_use_terminal_os_login_scope(self.terminal, &lr.os_login.username) {
+            if !should_use_terminal_os_login_scope(self.terminal, &lr.os_login.username)
+                && crate::wake_on_lan::requested(&self.lr).is_none()
+            {
                 self.try_start_cm_ipc();
             }
 
