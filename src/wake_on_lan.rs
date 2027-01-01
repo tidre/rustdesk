@@ -268,18 +268,28 @@ fn prepare_windows(allowed: bool) -> std::io::Result<()> {
 #[cfg(windows)]
 fn prepare_cards(cards: &winreg::RegKey, allowed: bool) -> std::io::Result<()> {
     use winreg::enums::*;
-    const ETHERNET: u32 = 14; // NdisPhysicalMedium802_3
+    // From sleep, then from shutdown as each maker calls it: Intel up to 1 Gbps, where the I210 and
+    // I211 come with it off, Intel 2.5 Gbps, Realtek, Killer and Atheros, JMicron, NVIDIA.
+    const SWITCHES: [&str; 7] = [
+        "*WakeOnMagicPacket",
+        "EnablePME",
+        "WakeOnMagicPacketFromS5",
+        "S5WakeOnLan",
+        "ShutdownWake",
+        "WakeFromS5",
+        "EthWOLFromPowerOff",
+    ];
+    const ETHERNET: u32 = 6; // IF_TYPE_ETHERNET_CSMACD, while Wi-Fi is 71
     const WAKE_DISABLED: u32 = 0x98; // NDIS_DEVICE_DISABLE_PM, _WAKE_UP and _WAKE_ON_MAGIC_PACKET
     for name in cards.enum_keys().flatten() {
         // The class also has a "Properties" that no one may open.
         let Ok(card) = cards.open_subkey_with_flags(&name, KEY_READ | KEY_SET_VALUE) else {
             continue;
         };
-        if card.get_value("*PhysicalMediaType").ok() != Some(ETHERNET) {
+        if card.get_value("*IfType").ok() != Some(ETHERNET) {
             continue;
         }
-        // While running, and from shutdown as Realtek and JMicron call it. Others have no switch.
-        for key in ["*WakeOnMagicPacket", "S5WakeOnLan", "WakeFromS5"] {
+        for key in SWITCHES {
             if card.get_raw_value(key).is_ok() {
                 card.set_value(key, &if allowed { "1" } else { "0" })?;
             }
@@ -340,21 +350,21 @@ mod tests {
         let user = RegKey::predef(HKEY_CURRENT_USER);
         let path = format!("Software\\wake-on-lan-test-{}", std::process::id());
         let (cards, _) = user.create_subkey(&path).unwrap();
-        let card = |name: &str, media: u32| {
+        let card = |name: &str, if_type: u32| {
             let (card, _) = cards.create_subkey(name).unwrap();
-            card.set_value("*PhysicalMediaType", &media).unwrap();
+            card.set_value("*IfType", &if_type).unwrap();
             card.set_value("*WakeOnMagicPacket", &"0").unwrap();
             card.set_value("PnPCapabilities", &0x118u32).unwrap();
             card
         };
-        let (ethernet, wifi) = (card("0000", 14), card("0001", 9));
-        ethernet.set_value("S5WakeOnLan", &"0").unwrap();
+        let (ethernet, wifi) = (card("0000", 6), card("0001", 71));
+        ethernet.set_value("EnablePME", &"0").unwrap();
         let read = |card: &RegKey, key| card.get_value::<String, _>(key).ok();
 
         prepare_cards(&cards, true).unwrap();
         assert_eq!(read(&ethernet, "*WakeOnMagicPacket").as_deref(), Some("1"));
-        assert_eq!(read(&ethernet, "S5WakeOnLan").as_deref(), Some("1"));
-        assert_eq!(read(&ethernet, "WakeFromS5"), None);
+        assert_eq!(read(&ethernet, "EnablePME").as_deref(), Some("1"));
+        assert_eq!(read(&ethernet, "S5WakeOnLan"), None);
         assert_eq!(
             ethernet.get_value::<u32, _>("PnPCapabilities").unwrap(),
             0x100
@@ -364,7 +374,7 @@ mod tests {
 
         prepare_cards(&cards, false).unwrap();
         assert_eq!(read(&ethernet, "*WakeOnMagicPacket").as_deref(), Some("0"));
-        assert_eq!(read(&ethernet, "S5WakeOnLan").as_deref(), Some("0"));
+        assert_eq!(read(&ethernet, "EnablePME").as_deref(), Some("0"));
         user.delete_subkey_all(&path).unwrap();
     }
 }
